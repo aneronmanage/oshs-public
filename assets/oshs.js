@@ -1,0 +1,16 @@
+'use strict';
+const ROOT='./';
+const $=(id)=>document.getElementById(id);
+const make=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=String(text);return x;};
+const isUrl=(u)=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:''}catch{return''}};
+const dateKyiv=(iso,options={})=>{if(!iso||!Number.isFinite(Date.parse(iso)))return 'Дату не вказано';return new Intl.DateTimeFormat('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',...options}).format(new Date(iso));};
+const statusName=(s)=>({scheduled:'ЗАПЛАНОВАНО',in_progress:'ТРИВАЄ',completed:'ЗАВЕРШЕНО',postponed:'ПЕРЕНЕСЕНО',cancelled:'СКАСОВАНО'}[s]||'СТАТУС НЕ ВКАЗАНО');
+const attendanceName=(s)=>({present:'Присутній',late:'Запізнився',absent:'Не з’явився',excused:'Поважна причина',pending:'Не відмічено'}[s]||'Не відмічено');
+async function snapshot(){const response=await fetch('./data/site.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const json=await response.json();if(json.schemaVersion!==1||!json.publishedAt)throw Error('Публічні дані не готові');return json;}
+function menu(){const b=$('menu'),n=$('nav');if(!b||!n)return;b.onclick=()=>{const open=n.classList.toggle('open');b.setAttribute('aria-expanded',String(open));b.textContent=open?'✕':'☰';};n.querySelectorAll('a').forEach(x=>x.onclick=()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰';});}
+function navPage(){const path=location.pathname.split('/').pop()||'index.html';for(const a of document.querySelectorAll('.nav a'))if(a.getAttribute('href')===path)a.setAttribute('aria-current','page');}
+function photo(url,alt){const wrap=make('div','portrait');wrap.append(make('span','',alt.slice(0,2).toUpperCase()));const valid=isUrl(url);if(valid){const i=document.createElement('img');i.alt=alt;i.loading='lazy';i.decoding='async';i.referrerPolicy='no-referrer';i.onerror=()=>i.remove();i.src=valid;wrap.append(i)}return wrap;}
+function linkButton(label,url){const safe=isUrl(url);if(!safe)return null;const a=make('a','btn',label);a.href=safe;a.target='_blank';a.rel='noopener noreferrer';return a;}
+function nextLesson(data){const lessons=data.lessons||[],now=Date.now();return lessons.filter(x=>x.status==='scheduled'&&x.startAt&&Date.parse(x.startAt)>=now).sort((a,b)=>a.startAt.localeCompare(b.startAt))[0]||null;}
+function appendLesson(container,lesson){const el=make('div','lesson');const date=make('div');date.append(make('div','eyebrow',lesson.startAt?dateKyiv(lesson.startAt):'Час уточнюється'),make('div','mono',lesson.durationMinutes+' хв'));const mid=make('div');mid.append(make('h3','',lesson.subject||lesson.title),make('p','',lesson.description||''));if(lesson.curators?.length){const p=make('p','',lesson.curators.map(c=>c.name).join(' · '));mid.append(p);const links=make('div','actions');for(const c of lesson.curators){const a=linkButton('TWITCH: '+c.name,c.twitchUrl);if(a)links.append(a)}if(links.childElementCount)mid.append(links)}const state=make('div','status',statusName(lesson.status));el.append(date,mid,state);container.append(el);return el;}
+menu();navPage();
