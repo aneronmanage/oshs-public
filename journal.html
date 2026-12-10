@@ -1,21 +1,77 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Електронний журнал ОШС — розклад, оцінки та відвідуваність 14-денного стримерського реаліті."><title>Електронний журнал — ОШС</title><link rel="stylesheet" href="assets/oshs.css"></head><body>
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Електронний журнал ОШС — розклад, оцінки, відвідуваність і домашні завдання стримерського реаліті."><title>Електронний журнал — ОШС</title><link rel="stylesheet" href="assets/oshs.css"></head><body>
 <header class="head"><div class="shell navin"><a class="brand" href="index.html"><span class="brandmark">О.</span> ОШС</a><button type="button" class="menu" id="menu" aria-label="Відкрити меню" aria-controls="nav" aria-expanded="false">☰</button><nav class="nav" id="nav"><a href="index.html">ГОЛОВНА</a><a href="participants.html">УЧАСНИКИ</a><a href="journal.html">ЖУРНАЛ</a><a href="chronicle.html">ХРОНІКА</a><a href="team.html">КОМАНДА</a><a href="guests.html">ОСОБЛИВІ ГОСТІ</a></nav></div></header>
-<main><section class="hero"><div class="shell"><div class="eyebrow">НАВЧАЛЬНА ЧАСТИНА / ЕКСПЕРИМЕНТ №001</div><h1>ЕЛЕКТРОННИЙ<br><em>ЖУРНАЛ.</em></h1><p class="lead">Розклад, оцінки та відвідуваність. Жодного рейтингу учасників — це реаліті, а не змагання.</p><div class="actions"><a class="btn" href="participants.html">УЧАСНИКИ ↗</a><a class="btn" href="index.html">ГОЛОВНА ↗</a></div></div></section>
+<main><section class="hero"><div class="shell"><div class="eyebrow">НАВЧАЛЬНА ЧАСТИНА / ЕКСПЕРИМЕНТ №001</div><h1>ЕЛЕКТРОННИЙ<br><em>ЖУРНАЛ.</em></h1><p class="lead">Розклад, оцінки, відвідуваність і домашні завдання. Жодного рейтингу учасників — це реаліті, а не змагання.</p><div class="actions"><a class="btn" href="participants.html">УЧАСНИКИ ↗</a><a class="btn" href="index.html">ГОЛОВНА ↗</a></div></div></section>
 <section class="section"><div class="shell"><div class="eyebrow">01 / АКТУАЛЬНЕ</div><h2>НАЙБЛИЖЧЕ <em>ЗАНЯТТЯ.</em></h2><div class="highlight" id="nextPanel" aria-live="polite">ЗАВАНТАЖУЄМО…</div></div></section>
-<section class="section"><div class="shell"><div class="eyebrow">02 / НАВЧАЛЬНА ЧАСТИНА</div><h2>ШКІЛЬНИЙ <em>АРХІВ.</em></h2><div class="tabbar" role="tablist" aria-label="Розділи журналу"><button type="button" role="tab" id="tabSchedule" aria-selected="true" aria-controls="viewSchedule">РОЗКЛАД</button><button type="button" role="tab" id="tabGrades" aria-selected="false" aria-controls="viewGrades">ОЦІНКИ</button><button type="button" role="tab" id="tabAttendance" aria-selected="false" aria-controls="viewAttendance">ВІДВІДУВАНІСТЬ</button></div>
+<section class="section"><div class="shell"><div class="eyebrow">02 / НАВЧАЛЬНА ЧАСТИНА</div><h2>ШКІЛЬНИЙ <em>АРХІВ.</em></h2><div class="tabbar" role="tablist" aria-label="Розділи журналу"><button type="button" role="tab" id="tabSchedule" aria-selected="true" aria-controls="viewSchedule">РОЗКЛАД</button><button type="button" role="tab" id="tabGrades" aria-selected="false" aria-controls="viewGrades">ОЦІНКИ</button><button type="button" role="tab" id="tabAttendance" aria-selected="false" aria-controls="viewAttendance">ВІДВІДУВАНІСТЬ</button><button type="button" role="tab" id="tabHomework" aria-selected="false" aria-controls="viewHomework">ДОМАШНІ ЗАВДАННЯ</button></div>
 <div id="viewSchedule" role="tabpanel" aria-labelledby="tabSchedule"><div class="tools"><label for="curator">Фільтр за куратором</label><select id="curator"><option value="">УСІ КУРАТОРИ</option></select><label for="lessonStatus">Статус</label><select id="lessonStatus"><option value="">УСІ СТАТУСИ</option><option value="scheduled">ЗАПЛАНОВАНО</option><option value="in_progress">ТРИВАЄ</option><option value="completed">ЗАВЕРШЕНО</option><option value="postponed">ПЕРЕНЕСЕНО</option><option value="cancelled">СКАСОВАНО</option></select></div><div class="lesson-list" id="lessonList"><div class="empty">Завантаження розкладу…</div></div></div>
 <div id="viewGrades" role="tabpanel" aria-labelledby="tabGrades" hidden><p class="intro">Натисни на оцінку, щоб переглянути коментар та кураторів. «—» означає, що оцінки немає.</p><div class="tools"><label for="gradesPerson">Персональний перегляд</label><select id="gradesPerson"><option value="">УСІ УЧАСНИКИ</option></select></div><div id="gradesContent" class="grade-wrap" aria-live="polite"></div><p class="legend">9–10 — зелений · 7–8 — салатовий · 5–6 — жовтий · 3–4 — помаранчевий · 1–2 — червоний · без оцінки — сірий.</p></div>
 <div id="viewAttendance" role="tabpanel" aria-labelledby="tabAttendance" hidden><p class="intro">Відвідуваність публікується окремо від оцінок. «Не відмічено» не означає відсутність.</p><div id="attendanceContent" class="grade-wrap" aria-live="polite"></div></div>
+<div id="viewHomework" role="tabpanel" aria-labelledby="tabHomework" hidden><p class="intro">Тут лише опубліковані домашні завдання ОШС. Чернетки ніколи не відображаються на сайті.</p><div class="tools"><label for="homeworkLesson">Заняття</label><select id="homeworkLesson"><option value="">УСІ ЗАНЯТТЯ</option></select></div><div id="homeworkList" class="homework-list" aria-live="polite"><div class="empty">Завантаження домашніх завдань…</div></div></div>
 </div></section></main>
 <dialog id="detail" class="modal" aria-labelledby="detailTitle"><button type="button" id="closeDetail" class="close" aria-label="Закрити подробиці">✕</button><div class="eyebrow">ОШС / ДЕТАЛІ ЗАНЯТТЯ</div><h3 id="detailTitle">ДЕТАЛІ</h3><div id="detailBody"></div></dialog>
 <footer class="foot"><div class="shell">ANERON4k / ОШС · <a href="index.html">НА ГОЛОВНУ ↗</a></div></footer>
+<style>
+/* ОШС 2.0 — ДЗ; лише в журналі, без глобальної зміни стилів. */
+.homework-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hw-card{min-width:0;background:#17131f;border:1px solid #624579;padding:clamp(19px,3vw,30px);display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
+.hw-card h3{font-size:clamp(1.25rem,2.4vw,1.8rem);line-height:1.13;font-weight:900}
+.hw-card .hw-description{color:#d5c9df;white-space:pre-wrap;overflow-wrap:anywhere}
+.hw-card .hw-meta{color:#bfaecb;font-size:.85rem}
+.hw-card .hw-state{color:#d8b8ff;font-size:.7rem;letter-spacing:.08em;font-weight:900}
+.hw-card .hw-materials{align-self:flex-start;margin-top:auto;text-decoration:none}
+.hw-in-lesson{margin-top:14px;border-top:1px solid #604879;padding-top:12px;grid-column:2;min-width:0}
+.hw-in-lesson strong{display:block;color:#d9b7ff;font-size:.84rem;margin-bottom:8px}
+.hw-in-lesson .hw-mini{font-size:.87rem;color:#ddd2e6;margin:6px 0}
+.hw-in-lesson a{color:#e6c6ff;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:750px){.homework-list{grid-template-columns:1fr}.hw-in-lesson{grid-column:1}}
+</style>
 <script src="assets/oshs.js"></script><script>
 (async()=>{
-const tabs=[['tabSchedule','viewSchedule'],['tabGrades','viewGrades'],['tabAttendance','viewAttendance']];for(const [id,panel] of tabs){$(id).addEventListener('click',()=>{for(const [t,p] of tabs){$(t).setAttribute('aria-selected',String(t===id));$(p).hidden=p!==panel;}})}
-const modal=$('detail');$('closeDetail').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});let state={participants:[],lessons:[],grades:[],team:[],subjects:[]};
+const tabs=[['tabSchedule','viewSchedule'],['tabGrades','viewGrades'],['tabAttendance','viewAttendance'],['tabHomework','viewHomework']];for(const [id,panel] of tabs){$(id).addEventListener('click',()=>{for(const [t,p] of tabs){$(t).setAttribute('aria-selected',String(t===id));$(p).hidden=p!==panel;}})}
+const modal=$('detail');$('closeDetail').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});let state={participants:[],lessons:[],grades:[],team:[],subjects:[]};let homeworks=[];
 function details(person,lesson,result){$('detailTitle').textContent=lesson.subject;const body=$('detailBody');body.replaceChildren();const lines=[['Учасник',person.nickname],['Дата заняття',lesson.startAt?dateKyiv(lesson.startAt):'Не вказана'],['Оцінка',result?.grade??'Не виставлена'],['Відвідуваність',attendanceName(result?.attendance||'pending')],['Куратори',result?.curators?.map(x=>x.name).join(', ')||'Не вказані'],['Коментар',result?.comment||'Немає коментаря']];for(const [label,text] of lines){const p=make('p');p.append(make('strong','',label+': '),document.createTextNode(text));body.append(p)}modal.showModal()}
 function matrix(type){const host=$(type==='grade'?'gradesContent':'attendanceContent');host.replaceChildren();const people=state.participants.filter(p=>$('gradesPerson').value===''||p.id===$('gradesPerson').value),done=state.lessons.filter(l=>l.status==='completed');if(!people.length){host.append(make('div','empty','Немає опублікованих учасників.'));return;}if(!done.length){host.append(make('div','empty','Проведених занять поки немає.'));return;}const table=make('table','grades');const head=make('thead'),r=make('tr');r.append(make('th','','УЧАСНИК'));for(const l of done){const th=make('th');th.textContent=l.subject+(l.startAt?' · '+dateKyiv(l.startAt,{day:'2-digit',month:'2-digit',year:undefined,hour:undefined,minute:undefined}):'');th.title=l.subject;th.scope='col';r.append(th)}head.append(r);table.append(head);const tbody=make('tbody');for(const p of people){const tr=make('tr');const th=make('th','',p.nickname);th.scope='row';tr.append(th);for(const l of done){const g=state.grades.find(x=>x.lessonId===l.id&&x.participantId===p.id);const td=make('td');const btn=make('button','grade',type==='grade'?(g?.grade??'—'):attendanceName(g?.attendance||'pending'));btn.type='button';btn.classList.add(type==='grade'?(g?.grade==null?'missing':g.grade>=9?'g9':g.grade>=7?'g7':g.grade>=5?'g5':g.grade>=3?'g3':'g1'):'missing');btn.setAttribute('aria-label',p.nickname+', '+l.subject+': '+btn.textContent);btn.onclick=()=>details(p,l,g);td.append(btn);tr.append(td)}tbody.append(tr)}table.append(tbody);host.append(table)}
-function schedule(){const c=$('curator').value,st=$('lessonStatus').value,list=$('lessonList');list.replaceChildren();let lessons=state.lessons.filter(x=>(!c||x.curators?.some(v=>v.id===c))&&(!st||x.status===st));lessons.sort((a,b)=>(a.startAt||'9999').localeCompare(b.startAt||'9999'));if(!lessons.length){list.append(make('div','empty','За вибраними фільтрами занять немає.'));return;}let day='';for(const l of lessons){const d=l.startAt?dateKyiv(l.startAt,{hour:undefined,minute:undefined}):'Дата уточнюється';if(day!==d){day=d;list.append(make('div','eyebrow',d))}appendLesson(list,l)}}
-try{const d=await snapshot();if(!d.oshs2)throw Error('Дані журналу ОШС 2.0 ще не опубліковані');state=d.oshs2;const p=$('nextPanel');p.replaceChildren();if(state.inProgressLesson){p.append(make('div','eyebrow','ЗАНЯТТЯ ТРИВАЄ'));appendLesson(p,state.inProgressLesson);}else{const next=nextLesson(state);if(next)appendLesson(p,next);else p.append(make('h3','','Найближче заняття ще не заплановано'));}for(const c of state.team||[]){const o=make('option','',c.name);o.value=c.id;$('curator').append(o)}for(const u of state.participants||[]){const o=make('option','',u.nickname);o.value=u.id;$('gradesPerson').append(o)}$('curator').onchange=schedule;$('lessonStatus').onchange=schedule;$('gradesPerson').onchange=()=>matrix('grade');schedule();matrix('grade');matrix('attendance');}catch(e){$('nextPanel').textContent='Не вдалося завантажити журнал. Перевірте синхронізацію Google Sheets.';$('lessonList').textContent='Дані тимчасово недоступні.';$('gradesContent').textContent='Дані тимчасово недоступні.';$('attendanceContent').textContent='Дані тимчасово недоступні.';console.warn(e.message)}
+function cleanHomework(raw){
+ // readJournal_ вже відбирає лише visible=true і статуси active/completed.
+ // Додаткова перевірка тут захищає від неочікуваного формату JSON.
+ if(!Array.isArray(raw))return [];
+ const ids=new Set(),out=[];
+ for(const h of raw){
+   if(!h||typeof h!=='object'||!['active','completed'].includes(String(h.status||'').toLowerCase()))continue;
+   const id=String(h.id||''),title=String(h.title||'').trim();
+   if(!id||ids.has(id)||!title)continue;
+   ids.add(id);
+   out.push({id,title,lessonId:String(h.lessonId||''),description:String(h.description||''),publishedAt:String(h.publishedAt||''),deadlineAt:String(h.deadlineAt||''),status:String(h.status),difficulty:String(h.difficulty||''),materialsUrl:isUrl(h.materialsUrl||'')});
+ }
+ return out;
+}
+function homeworkForLesson(lesson){return homeworks.filter(h=>h.lessonId===lesson.id);}
+function homeworkCard(h){
+ const l=state.lessons.find(x=>x.id===h.lessonId),card=make('article','hw-card');
+ card.append(make('div','hw-state',h.status==='active'?'ДЗ / АКТИВНЕ':'ДЗ / ЗАВЕРШЕНЕ'));
+ card.append(make('h3','',h.title));
+ card.append(make('p','hw-meta','Заняття: '+(l?(l.subject+(l.startAt?' · '+dateKyiv(l.startAt):'')):'Без прив’язаного заняття')));
+ if(h.description)card.append(make('p','hw-description',h.description));
+ if(h.publishedAt)card.append(make('p','hw-meta','Опубліковано: '+dateKyiv(h.publishedAt)));
+ if(h.deadlineAt)card.append(make('p','hw-meta','Дедлайн (Київ): '+dateKyiv(h.deadlineAt)));
+ if(h.difficulty)card.append(make('p','hw-meta','Складність: '+h.difficulty));
+ if(h.materialsUrl){const a=make('a','btn hw-materials','МАТЕРІАЛИ ↗');a.href=h.materialsUrl;a.target='_blank';a.rel='noopener noreferrer';card.append(a);}
+ return card;
+}
+function renderHomework(){
+ const target=$('homeworkList'),filter=$('homeworkLesson').value;target.replaceChildren();
+ const rows=homeworks.filter(x=>!filter||x.lessonId===filter);
+ if(!rows.length){target.append(make('div','empty',homeworks.length?'Для цього заняття опублікованих ДЗ немає.':'Домашніх завдань ще не опубліковано.'));return;}
+ rows.sort((a,b)=>(a.deadlineAt||'9999').localeCompare(b.deadlineAt||'9999'));
+ for(const h of rows)target.append(homeworkCard(h));
+}
+function appendLessonWithHomework(container,lesson){
+ const card=appendLesson(container,lesson),items=homeworkForLesson(lesson);if(!items.length)return card;
+ const area=make('div','hw-in-lesson');area.append(make('strong','','ДОМАШНЄ ЗАВДАННЯ'));
+ for(const h of items){const p=make('p','hw-mini',h.title+(h.deadlineAt?' · до '+dateKyiv(h.deadlineAt):''));area.append(p);}
+ const btn=make('button','btn','ПЕРЕГЛЯНУТИ ДЗ ↗');btn.type='button';btn.addEventListener('click',()=>{$('homeworkLesson').value=lesson.id;$('tabHomework').click();renderHomework();$('tabHomework').scrollIntoView({behavior:'smooth',block:'center'});});area.append(btn);card.append(area);return card;
+}
+function schedule(){const c=$('curator').value,st=$('lessonStatus').value,list=$('lessonList');list.replaceChildren();let lessons=state.lessons.filter(x=>(!c||x.curators?.some(v=>v.id===c))&&(!st||x.status===st));lessons.sort((a,b)=>(a.startAt||'9999').localeCompare(b.startAt||'9999'));if(!lessons.length){list.append(make('div','empty','За вибраними фільтрами занять немає.'));return;}let day='';for(const l of lessons){const d=l.startAt?dateKyiv(l.startAt,{hour:undefined,minute:undefined}):'Дата уточнюється';if(day!==d){day=d;list.append(make('div','eyebrow',d))}appendLessonWithHomework(list,l)}}
+try{const d=await snapshot();if(!d.oshs2)throw Error('Дані журналу ОШС 2.0 ще не опубліковані');state=d.oshs2;homeworks=cleanHomework(d.journal?.homework);const p=$('nextPanel');p.replaceChildren();if(state.inProgressLesson){p.append(make('div','eyebrow','ЗАНЯТТЯ ТРИВАЄ'));appendLessonWithHomework(p,state.inProgressLesson);}else{const next=nextLesson(state);if(next)appendLessonWithHomework(p,next);else p.append(make('h3','','Найближче заняття ще не заплановано'));}for(const c of state.team||[]){const o=make('option','',c.name);o.value=c.id;$('curator').append(o)}for(const u of state.participants||[]){const o=make('option','',u.nickname);o.value=u.id;$('gradesPerson').append(o)}for(const l of state.lessons||[]){const o=make('option','',l.subject+(l.startAt?' · '+dateKyiv(l.startAt):''));o.value=l.id;$('homeworkLesson').append(o)}$('homeworkLesson').onchange=renderHomework;renderHomework();$('curator').onchange=schedule;$('lessonStatus').onchange=schedule;$('gradesPerson').onchange=()=>matrix('grade');schedule();matrix('grade');matrix('attendance');}catch(e){$('nextPanel').textContent='Не вдалося завантажити журнал. Перевірте синхронізацію Google Sheets.';$('lessonList').textContent='Дані тимчасово недоступні.';$('gradesContent').textContent='Дані тимчасово недоступні.';$('attendanceContent').textContent='Дані тимчасово недоступні.';$('homeworkList').textContent='Дані тимчасово недоступні.';console.warn(e.message)}
 })();
 </script></body></html>
